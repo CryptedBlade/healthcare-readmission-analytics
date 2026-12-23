@@ -1,0 +1,12 @@
+/data/raw/
+/data/processed/
+/powerbi_data/
+/build/
+.pbi/
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

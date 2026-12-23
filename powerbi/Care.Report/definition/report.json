@@ -1,0 +1,249 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU11",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU11",
+          "path": "BaseThemes/Fluent2-CY26SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "icon_clinical.png",
+          "path": "icon_clinical.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_home.png",
+          "path": "icon_home.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_insights.png",
+          "path": "icon_insights.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_logo.png",
+          "path": "icon_logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_medications.png",
+          "path": "icon_medications.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_overview.png",
+          "path": "icon_overview.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_patients.png",
+          "path": "icon_patients.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_risk.png",
+          "path": "icon_risk.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k00.png",
+          "path": "icon_k00.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k01.png",
+          "path": "icon_k01.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k02.png",
+          "path": "icon_k02.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k03.png",
+          "path": "icon_k03.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k10.png",
+          "path": "icon_k10.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k11.png",
+          "path": "icon_k11.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k12.png",
+          "path": "icon_k12.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k13.png",
+          "path": "icon_k13.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k20.png",
+          "path": "icon_k20.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k21.png",
+          "path": "icon_k21.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k22.png",
+          "path": "icon_k22.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k23.png",
+          "path": "icon_k23.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k30.png",
+          "path": "icon_k30.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k31.png",
+          "path": "icon_k31.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k32.png",
+          "path": "icon_k32.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k33.png",
+          "path": "icon_k33.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k40.png",
+          "path": "icon_k40.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k41.png",
+          "path": "icon_k41.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k42.png",
+          "path": "icon_k42.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k43.png",
+          "path": "icon_k43.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k50.png",
+          "path": "icon_k50.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k51.png",
+          "path": "icon_k51.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k52.png",
+          "path": "icon_k52.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k53.png",
+          "path": "icon_k53.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k60.png",
+          "path": "icon_k60.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k61.png",
+          "path": "icon_k61.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k62.png",
+          "path": "icon_k62.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_k63.png",
+          "path": "icon_k63.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

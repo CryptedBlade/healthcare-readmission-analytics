@@ -1,0 +1,1222 @@
+{
+  "name": "Care",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Readmission cost",
+        "columns": [
+          {
+            "name": "Choice",
+            "dataType": "int64",
+            "sourceColumn": "Choice",
+            "summarizeBy": "none",
+            "formatString": "$#,0",
+            "extendedProperties": [
+              {
+                "type": "json",
+                "name": "ParameterMetadata",
+                "value": {
+                  "version": 0
+                }
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Readmission cost",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Choice=Int64.Type], List.Transform(List.Numbers(5000,26,1000), each {_}))"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Follow-up cost",
+        "columns": [
+          {
+            "name": "Choice",
+            "dataType": "int64",
+            "sourceColumn": "Choice",
+            "summarizeBy": "none",
+            "formatString": "$#,0",
+            "extendedProperties": [
+              {
+                "type": "json",
+                "name": "ParameterMetadata",
+                "value": {
+                  "version": 0
+                }
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Follow-up cost",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Choice=Int64.Type], List.Transform(List.Numbers(100,20,100), each {_}))"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Effectiveness",
+        "columns": [
+          {
+            "name": "Choice",
+            "dataType": "int64",
+            "sourceColumn": "Choice",
+            "summarizeBy": "none",
+            "formatString": "0\"%\"",
+            "extendedProperties": [
+              {
+                "type": "json",
+                "name": "ParameterMetadata",
+                "value": {
+                  "version": 0
+                }
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Effectiveness",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Choice=Int64.Type], List.Transform(List.Numbers(10,9,5), each {_}))"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Flagged share",
+        "columns": [
+          {
+            "name": "Choice",
+            "dataType": "int64",
+            "sourceColumn": "Choice",
+            "summarizeBy": "none",
+            "formatString": "0\"%\"",
+            "extendedProperties": [
+              {
+                "type": "json",
+                "name": "ParameterMetadata",
+                "value": {
+                  "version": 0
+                }
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Flagged share",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Choice=Int64.Type], List.Transform(List.Numbers(10,4,10), each {_}))"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_admission_type",
+        "columns": [
+          {
+            "name": "admission_type_key",
+            "sourceColumn": "admission_type_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "admission_type",
+            "sourceColumn": "admission_type",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "admission_type_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_admission_type",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/dim_admission_type.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"admission_type_key\", Int64.Type},{\"admission_type\", type text}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_age_group",
+        "columns": [
+          {
+            "name": "age_group_key",
+            "sourceColumn": "age_group_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_group",
+            "sourceColumn": "age_group",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "age_group_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_age_group",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/dim_age_group.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"age_group_key\", Int64.Type},{\"age_group\", type text}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_discharge_destination",
+        "columns": [
+          {
+            "name": "discharge_key",
+            "sourceColumn": "discharge_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "discharge_destination",
+            "sourceColumn": "discharge_destination",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "discharge_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_discharge_destination",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/dim_discharge_destination.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"discharge_key\", Int64.Type},{\"discharge_destination\", type text}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_primary_diagnosis",
+        "columns": [
+          {
+            "name": "diagnosis_key",
+            "sourceColumn": "diagnosis_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "primary_diagnosis",
+            "sourceColumn": "primary_diagnosis",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "diagnosis_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_primary_diagnosis",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/dim_primary_diagnosis.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"diagnosis_key\", Int64.Type},{\"primary_diagnosis\", type text}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_prior_emergency",
+        "columns": [
+          {
+            "name": "prior_emergency_key",
+            "sourceColumn": "prior_emergency_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_emergency_group",
+            "sourceColumn": "prior_emergency_group",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "prior_emergency_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_prior_emergency",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/dim_prior_emergency.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"prior_emergency_key\", Int64.Type},{\"prior_emergency_group\", type text}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_prior_inpatient",
+        "columns": [
+          {
+            "name": "prior_inpatient_key",
+            "sourceColumn": "prior_inpatient_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_inpatient_group",
+            "sourceColumn": "prior_inpatient_group",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "prior_inpatient_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_prior_inpatient",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/dim_prior_inpatient.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"prior_inpatient_key\", Int64.Type},{\"prior_inpatient_group\", type text}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_risk_band",
+        "columns": [
+          {
+            "name": "risk_band_key",
+            "sourceColumn": "risk_band_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "risk_band",
+            "sourceColumn": "risk_band",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "risk_band_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_risk_band",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/dim_risk_band.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"risk_band_key\", Int64.Type},{\"risk_band\", type text}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_stay_length",
+        "columns": [
+          {
+            "name": "stay_key",
+            "sourceColumn": "stay_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stay_days",
+            "sourceColumn": "stay_days",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "stay_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_stay_length",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/dim_stay_length.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"stay_key\", Int64.Type},{\"stay_days\", type text}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "driver_ranking",
+        "columns": [
+          {
+            "name": "driver",
+            "sourceColumn": "driver",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cramers_v",
+            "sourceColumn": "cramers_v",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "driver_ranking",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/driver_ranking.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"driver\", type text},{\"cramers_v\", type number}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_encounters",
+        "columns": [
+          {
+            "name": "encounter_id",
+            "sourceColumn": "encounter_id",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "patient_nbr",
+            "sourceColumn": "patient_nbr",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "first_encounter",
+            "sourceColumn": "first_encounter",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_group_key",
+            "sourceColumn": "age_group_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "admission_type_key",
+            "sourceColumn": "admission_type_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "discharge_key",
+            "sourceColumn": "discharge_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "diagnosis_key",
+            "sourceColumn": "diagnosis_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stay_key",
+            "sourceColumn": "stay_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_inpatient_key",
+            "sourceColumn": "prior_inpatient_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_emergency_key",
+            "sourceColumn": "prior_emergency_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "readmitted_30",
+            "sourceColumn": "readmitted_30",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "readmission_status",
+            "sourceColumn": "readmission_status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gender",
+            "sourceColumn": "gender",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "race",
+            "sourceColumn": "race",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "payer_group",
+            "sourceColumn": "payer_group",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "admission_source",
+            "sourceColumn": "admission_source",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "insulin_status",
+            "sourceColumn": "insulin_status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "medication_change",
+            "sourceColumn": "medication_change",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "a1c_status",
+            "sourceColumn": "a1c_status",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "a1c_tested",
+            "sourceColumn": "a1c_tested",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "diabetesMed",
+            "sourceColumn": "diabetesMed",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_mid",
+            "sourceColumn": "age_mid",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "time_in_hospital",
+            "sourceColumn": "time_in_hospital",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "num_lab_procedures",
+            "sourceColumn": "num_lab_procedures",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "num_procedures",
+            "sourceColumn": "num_procedures",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "num_medications",
+            "sourceColumn": "num_medications",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "number_outpatient",
+            "sourceColumn": "number_outpatient",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "number_emergency",
+            "sourceColumn": "number_emergency",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "number_inpatient",
+            "sourceColumn": "number_inpatient",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "number_diagnoses",
+            "sourceColumn": "number_diagnoses",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "total_prior_visits",
+            "sourceColumn": "total_prior_visits",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "meds_prescribed",
+            "sourceColumn": "meds_prescribed",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "meds_dose_changed",
+            "sourceColumn": "meds_dose_changed",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Drug count",
+            "dataType": "string",
+            "sourceColumn": "Drug count",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_encounters",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let RawData = (let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/fact_encounters.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"encounter_id\", Int64.Type},{\"patient_nbr\", Int64.Type},{\"first_encounter\", Int64.Type},{\"age_group_key\", Int64.Type},{\"admission_type_key\", Int64.Type},{\"discharge_key\", Int64.Type},{\"diagnosis_key\", Int64.Type},{\"stay_key\", Int64.Type},{\"prior_inpatient_key\", Int64.Type},{\"prior_emergency_key\", Int64.Type},{\"readmitted_30\", Int64.Type},{\"readmission_status\", type text},{\"gender\", type text},{\"race\", type text},{\"payer_group\", type text},{\"admission_source\", type text},{\"insulin_status\", type text},{\"medication_change\", type text},{\"a1c_status\", type text},{\"a1c_tested\", Int64.Type},{\"diabetesMed\", type text},{\"age_mid\", Int64.Type},{\"time_in_hospital\", Int64.Type},{\"num_lab_procedures\", Int64.Type},{\"num_procedures\", Int64.Type},{\"num_medications\", Int64.Type},{\"number_outpatient\", Int64.Type},{\"number_emergency\", Int64.Type},{\"number_inpatient\", Int64.Type},{\"number_diagnoses\", Int64.Type},{\"total_prior_visits\", Int64.Type},{\"meds_prescribed\", Int64.Type},{\"meds_dose_changed\", Int64.Type}},\"en-US\")), Grouped = Table.AddColumn(RawData, \"Drug count\", each if [meds_prescribed] >= 4 then \"4+\" else Text.From([meds_prescribed]), type text) in Grouped"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Encounters",
+            "expression": "COUNTROWS(fact_encounters)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total Patients",
+            "expression": "DISTINCTCOUNT(fact_encounters[patient_nbr])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Readmissions",
+            "expression": "SUM(fact_encounters[readmitted_30])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Readmission Rate",
+            "expression": "DIVIDE([Readmissions],[Total Encounters])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Avg Length of Stay",
+            "expression": "AVERAGE(fact_encounters[time_in_hospital])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Mean age",
+            "expression": "AVERAGE(fact_encounters[age_mid])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "HbA1c tested",
+            "expression": "AVERAGE(fact_encounters[a1c_tested])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Medications per stay",
+            "expression": "AVERAGE(fact_encounters[num_medications])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Prior admissions",
+            "expression": "AVERAGE(fact_encounters[number_inpatient])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "First visit rate",
+            "expression": "CALCULATE([Readmission Rate],fact_encounters[first_encounter]=1)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "ROC AUC",
+            "expression": "CALCULATE(MAX(model_summary[value]),model_summary[metric]=\"Out-of-fold ROC AUC\")",
+            "formatString": "0.00"
+          },
+          {
+            "name": "PR AUC",
+            "expression": "CALCULATE(MAX(model_summary[value]),model_summary[metric]=\"Out-of-fold PR AUC\")",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Top fifth lift",
+            "expression": "CALCULATE(MAX(model_summary[value]),model_summary[metric]=\"Lift of top 20%\")",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Readmission cost input",
+            "expression": "SELECTEDVALUE('Readmission cost'[Choice],15000)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Follow-up cost input",
+            "expression": "SELECTEDVALUE('Follow-up cost'[Choice],500)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Effectiveness input",
+            "expression": "SELECTEDVALUE('Effectiveness'[Choice],25)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Flagged share input",
+            "expression": "SELECTEDVALUE('Flagged share'[Choice],20)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Flagged",
+            "expression": "VAR targetShare = [Flagged share input] RETURN MAXX(FILTER(ALL(scenario_targeting),scenario_targeting[top_share_pct]=targetShare),scenario_targeting[flagged_encounters])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Captured",
+            "expression": "VAR targetShare = [Flagged share input] RETURN MAXX(FILTER(ALL(scenario_targeting),scenario_targeting[top_share_pct]=targetShare),scenario_targeting[readmissions_captured])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avoided",
+            "expression": "[Captured]*[Effectiveness input]/100",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Net savings",
+            "expression": "[Avoided]*[Readmission cost input]-[Flagged]*[Follow-up cost input]",
+            "formatString": "$#,0;($#,0);$0"
+          },
+          {
+            "name": "Break-even",
+            "expression": "DIVIDE([Flagged]*[Follow-up cost input],[Captured]*[Readmission cost input])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "AUC drop",
+            "expression": "MAX(model_feature_importance[auc_drop])",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "Sensitivity",
+            "expression": "MAX(model_roc_curve[true_positive_rate])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Capture rate",
+            "expression": "MAX(scenario_targeting[capture_pct])/100",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Fixed net",
+            "expression": "MAX(scenario_sensitivity[net_m])",
+            "formatString": "$0.0;($0.0);$0.0"
+          },
+          {
+            "name": "Aged 60 plus",
+            "expression": "DIVIDE(CALCULATE([Total Encounters],fact_encounters[age_mid]>=60),[Total Encounters])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Female share",
+            "expression": "DIVIDE(CALCULATE([Total Encounters],fact_encounters[gender]=\"Female\"),[Total Encounters])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Visits per patient",
+            "expression": "DIVIDE([Total Encounters],[Total Patients])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Frequent admissions",
+            "expression": "CALCULATE([Readmission Rate],dim_prior_inpatient[prior_inpatient_key]=5)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "No admissions",
+            "expression": "CALCULATE([Readmission Rate],dim_prior_inpatient[prior_inpatient_key]=1)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Risk multiplier",
+            "expression": "DIVIDE([Frequent admissions],[No admissions])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Frequent emergencies",
+            "expression": "CALCULATE([Readmission Rate],dim_prior_emergency[prior_emergency_key]=4)",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Lowered rate",
+            "expression": "CALCULATE([Readmission Rate],fact_encounters[insulin_status]=\"Lowered\")",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Changed share",
+            "expression": "DIVIDE(CALCULATE([Total Encounters],fact_encounters[medication_change]=\"Changed\"),[Total Encounters])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Lowered share",
+            "expression": "DIVIDE(CALCULATE([Total Encounters],fact_encounters[insulin_status]=\"Lowered\"),[Total Encounters])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Capture",
+            "expression": "CALCULATE(MAX(model_summary[value]),model_summary[metric]=\"Recall at top 20% (%)\")/100",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Precision",
+            "expression": "CALCULATE(MAX(model_summary[value]),model_summary[metric]=\"Precision at top 20% (%)\")/100",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Readmission share",
+            "expression": "DIVIDE([Readmissions],CALCULATE([Readmissions],ALLSELECTED(dim_risk_band)))",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Association",
+            "expression": "MAX(driver_ranking[cramers_v])",
+            "formatString": "0.000"
+          },
+          {
+            "name": "Chance",
+            "expression": "MAX(model_roc_curve[false_positive_rate])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Predicted",
+            "expression": "MAX(model_calibration[predicted_pct])/100",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Observed",
+            "expression": "MAX(model_calibration[actual_pct])/100",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Benefit",
+            "expression": "[Net savings]/1000000",
+            "formatString": "$0.0\"M\";($0.0\"M\");$0.0\"M\""
+          },
+          {
+            "name": "Gross savings",
+            "expression": "[Avoided]*[Readmission cost input]/1000000",
+            "formatString": "$0.0\"M\""
+          },
+          {
+            "name": "Program cost",
+            "expression": "[Flagged]*[Follow-up cost input]/1000000",
+            "formatString": "$0.0\"M\""
+          },
+          {
+            "name": "Share benefit",
+            "expression": "SUMX(scenario_targeting,scenario_targeting[readmissions_captured]*[Effectiveness input]/100*[Readmission cost input]-scenario_targeting[flagged_encounters]*[Follow-up cost input])/1000000",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Thousands",
+            "expression": "[Total Encounters]/1000",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Cell tint",
+            "expression": "IF([Total Encounters]<50,\"#F3F4F6\",SWITCH(TRUE(),[Readmission Rate]>=0.3,\"#E5173F\",[Readmission Rate]>=0.2,\"#FAC2CD\",[Readmission Rate]>=0.1,\"#FDECEF\",\"#FFFFFF\"))",
+            "formatString": ""
+          },
+          {
+            "name": "Cell text",
+            "expression": "IF([Total Encounters]<50,\"#9CA3AF\",IF([Readmission Rate]>=0.3,\"#FFFFFF\",\"#111827\"))",
+            "formatString": ""
+          },
+          {
+            "name": "Loss tint",
+            "expression": "IF([Fixed net]<0,\"#FDECEF\",\"#FFFFFF\")",
+            "formatString": ""
+          },
+          {
+            "name": "Loss text",
+            "expression": "IF([Fixed net]<0,\"#E5173F\",\"#111827\")",
+            "formatString": ""
+          },
+          {
+            "name": "Scenario summary",
+            "expression": "\"At \" & FORMAT([Readmission cost input],\"$#,0\") & \" per return and \" & FORMAT([Follow-up cost input],\"$#,0\") & \" per follow-up, flagging \" & [Flagged share input] & \"% of stays (\" & FORMAT([Flagged],\"#,0\") & \") nets \" & FORMAT([Benefit],\"$0.0\") & \"M at \" & [Effectiveness input] & \"% effectiveness. Break-even is \" & FORMAT([Break-even],\"0.0%\") & \".\"",
+            "formatString": ""
+          },
+          {
+            "name": "Peak color",
+            "expression": "VAR peakValue = MAXX(ALL(scenario_targeting),[Share benefit]) RETURN IF([Share benefit]=peakValue,\"#E5173F\",\"#374151\")",
+            "formatString": ""
+          },
+          {
+            "name": "Share of stays",
+            "expression": "DIVIDE([Total Encounters],CALCULATE([Total Encounters],ALLSELECTED(fact_encounters[gender])))",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "fact_risk_scores",
+        "columns": [
+          {
+            "name": "encounter_id",
+            "sourceColumn": "encounter_id",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "risk_score",
+            "sourceColumn": "risk_score",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "risk_percentile",
+            "sourceColumn": "risk_percentile",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "risk_band_key",
+            "sourceColumn": "risk_band_key",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "risk_decile",
+            "sourceColumn": "risk_decile",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_risk_scores",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/fact_risk_scores.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"encounter_id\", Int64.Type},{\"risk_score\", type number},{\"risk_percentile\", type number},{\"risk_band_key\", Int64.Type},{\"risk_decile\", Int64.Type}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "model_calibration",
+        "columns": [
+          {
+            "name": "risk_decile",
+            "sourceColumn": "risk_decile",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "predicted_pct",
+            "sourceColumn": "predicted_pct",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "actual_pct",
+            "sourceColumn": "actual_pct",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "model_calibration",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/model_calibration.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"risk_decile\", Int64.Type},{\"predicted_pct\", type number},{\"actual_pct\", type number}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "model_feature_importance",
+        "columns": [
+          {
+            "name": "feature",
+            "sourceColumn": "feature",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "auc_drop",
+            "sourceColumn": "auc_drop",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "model_feature_importance",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/model_feature_importance.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"feature\", type text},{\"auc_drop\", type number}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "model_roc_curve",
+        "columns": [
+          {
+            "name": "false_positive_rate",
+            "sourceColumn": "false_positive_rate",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "true_positive_rate",
+            "sourceColumn": "true_positive_rate",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "model_roc_curve",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/model_roc_curve.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"false_positive_rate\", type number},{\"true_positive_rate\", type number}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "model_summary",
+        "columns": [
+          {
+            "name": "metric",
+            "sourceColumn": "metric",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "value",
+            "sourceColumn": "value",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "model_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/model_summary.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"metric\", type text},{\"value\", type number}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "scenario_assumptions",
+        "columns": [
+          {
+            "name": "parameter",
+            "sourceColumn": "parameter",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "default",
+            "sourceColumn": "default",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "minimum",
+            "sourceColumn": "minimum",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "maximum",
+            "sourceColumn": "maximum",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "scenario_assumptions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/scenario_assumptions.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"parameter\", type text},{\"default\", Int64.Type},{\"minimum\", Int64.Type},{\"maximum\", Int64.Type}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "scenario_sensitivity",
+        "columns": [
+          {
+            "name": "intervention_cost",
+            "sourceColumn": "intervention_cost",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "effectiveness_pct",
+            "sourceColumn": "effectiveness_pct",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "net_m",
+            "sourceColumn": "net_m",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "scenario_sensitivity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/scenario_sensitivity.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"intervention_cost\", Int64.Type},{\"effectiveness_pct\", Int64.Type},{\"net_m\", type number}},\"en-US\")"
+            }
+          }
+        ]
+      },
+      {
+        "name": "scenario_targeting",
+        "columns": [
+          {
+            "name": "top_share_pct",
+            "sourceColumn": "top_share_pct",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "flagged_encounters",
+            "sourceColumn": "flagged_encounters",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "readmissions_captured",
+            "sourceColumn": "readmissions_captured",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "capture_pct",
+            "sourceColumn": "capture_pct",
+            "dataType": "double",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rate_pct",
+            "sourceColumn": "rate_pct",
+            "dataType": "double",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "scenario_targeting",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(File.Contents(\"__EXPORT_DIR__/scenario_targeting.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]) in Table.TransformColumnTypes(Headers,{{\"top_share_pct\", Int64.Type},{\"flagged_encounters\", Int64.Type},{\"readmissions_captured\", Int64.Type},{\"capture_pct\", type number},{\"rate_pct\", type number}},\"en-US\")"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "71413568-d369-4aed-bef9-3c3ee0b8fca1",
+        "fromTable": "fact_encounters",
+        "fromColumn": "admission_type_key",
+        "toTable": "dim_admission_type",
+        "toColumn": "admission_type_key"
+      },
+      {
+        "name": "e147ded1-6602-4231-8323-ef1630dbe236",
+        "fromTable": "fact_encounters",
+        "fromColumn": "age_group_key",
+        "toTable": "dim_age_group",
+        "toColumn": "age_group_key"
+      },
+      {
+        "name": "40789338-189e-40df-83ba-c01352509f14",
+        "fromTable": "fact_encounters",
+        "fromColumn": "discharge_key",
+        "toTable": "dim_discharge_destination",
+        "toColumn": "discharge_key"
+      },
+      {
+        "name": "5ec40b03-a8d2-4504-b808-273fd184499a",
+        "fromTable": "fact_encounters",
+        "fromColumn": "diagnosis_key",
+        "toTable": "dim_primary_diagnosis",
+        "toColumn": "diagnosis_key"
+      },
+      {
+        "name": "395bf3d8-80a7-4886-ba43-4037fb385648",
+        "fromTable": "fact_encounters",
+        "fromColumn": "prior_emergency_key",
+        "toTable": "dim_prior_emergency",
+        "toColumn": "prior_emergency_key"
+      },
+      {
+        "name": "a71767f0-ed89-422c-8041-faedb877f21d",
+        "fromTable": "fact_encounters",
+        "fromColumn": "prior_inpatient_key",
+        "toTable": "dim_prior_inpatient",
+        "toColumn": "prior_inpatient_key"
+      },
+      {
+        "name": "b95f4af4-fd03-4580-9b7e-3c7feb026cb7",
+        "fromTable": "fact_risk_scores",
+        "fromColumn": "risk_band_key",
+        "toTable": "dim_risk_band",
+        "toColumn": "risk_band_key"
+      },
+      {
+        "name": "456d6a64-7191-4c6a-b07e-ed851b8305ba",
+        "fromTable": "fact_encounters",
+        "fromColumn": "stay_key",
+        "toTable": "dim_stay_length",
+        "toColumn": "stay_key"
+      },
+      {
+        "name": "9f57bdd2-cbc0-430a-ae65-3c30d5cca44d",
+        "fromTable": "fact_encounters",
+        "fromColumn": "encounter_id",
+        "toTable": "fact_risk_scores",
+        "toColumn": "encounter_id"
+      }
+    ]
+  }
+}

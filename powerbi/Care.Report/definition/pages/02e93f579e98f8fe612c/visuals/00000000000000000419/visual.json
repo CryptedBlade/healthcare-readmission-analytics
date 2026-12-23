@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "00000000000000000419",
+  "position": {
+    "x": 155,
+    "y": 807,
+    "width": 1698,
+    "height": 85,
+    "z": 49,
+    "tabOrder": 49
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Analysis covers 99,340 encounters from 69,987 patients. We excluded 2,423 stays ending in death or hospice and 3 records with invalid gender. The 30-day readmission rate is the share of eligible discharges followed by a return within 30 days.",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#111827",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
